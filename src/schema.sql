@@ -1,4 +1,3 @@
-
 -- Reset Database: Hapus tabel lama jika ada sebelum membuat yang baru
 DROP TABLE IF EXISTS stats_growth CASCADE;
 DROP TABLE IF EXISTS carousel CASCADE;
@@ -9,6 +8,7 @@ DROP TABLE IF EXISTS berita CASCADE;
 DROP TABLE IF EXISTS events CASCADE;
 DROP TABLE IF EXISTS pengaduan CASCADE;
 DROP TABLE IF EXISTS admins CASCADE;
+DROP TABLE IF EXISTS pengurus CASCADE;
 
 CREATE TABLE IF NOT EXISTS admins (
     id SERIAL PRIMARY KEY,
@@ -16,6 +16,17 @@ CREATE TABLE IF NOT EXISTS admins (
     password VARCHAR(100) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS pengurus (
+    id VARCHAR(50) PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    sosmed VARCHAR(255),
+    web VARCHAR(255),
+    id_order INTEGER,
+    jabatan VARCHAR(100),
+    bidang VARCHAR(50),
+    file_path VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
 CREATE TABLE IF NOT EXISTS pengaduan (
     id SERIAL PRIMARY KEY,

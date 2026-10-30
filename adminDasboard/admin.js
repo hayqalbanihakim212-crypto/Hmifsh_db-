@@ -14,6 +14,7 @@ if (socket) {
   socket.on("update_proker", () => fetchProker());
   socket.on("update_events", () => fetchEvents());
   socket.on("update_pengaduan", () => fetchPengaduan());
+  socket.on("update_pengurus", () => fetchPengurus());
 }
 
 // Fungsi Logout
@@ -45,6 +46,103 @@ function showToast(message, type = "success") {
     setTimeout(() => toast.remove(), 500);
   }, 4000);
 }
+
+// ==========================
+// PENGURUS
+// ==========================
+async function fetchPengurus() {
+  try {
+    const response = await fetch(`${API_URL}/pengurus`);
+    const result = await response.json();
+    const data = result.data || [];
+    const container = document.getElementById("pengurusList");
+
+    if (container) {
+      container.innerHTML = "";
+      data.forEach((p) => {
+        const div = document.createElement("div");
+        div.className =
+          "d-flex justify-content-between align-items-center p-2 mb-1 border rounded bg-white text-dark";
+
+        const info = document.createElement("span");
+        info.textContent = `${p.id_order}. ${p.nama} (${p.jabatan} - Bidang: ${p.bidang})`;
+
+        const btn = document.createElement("button");
+        btn.className = "btn btn-sm btn-danger";
+        btn.textContent = "Hapus";
+        btn.onclick = () => deletePengurus(p.id);
+
+        div.append(info, btn);
+        container.appendChild(div);
+      });
+    }
+  } catch (err) {
+    console.error("Gagal fetch pengurus:", err);
+  }
+}
+
+async function addPengurus(e) {
+  e.preventDefault();
+  const form = e.target;
+  const formData = new FormData();
+
+  formData.append("id", form.querySelector('[name="id"]').value);
+  formData.append("nama", form.querySelector('[name="nama"]').value);
+  formData.append("jabatan", form.querySelector('[name="jabatan"]').value);
+  formData.append("bidang", form.querySelector('[name="bidang"]').value);
+  formData.append("id_order", form.querySelector('[name="id_order"]').value);
+  formData.append("sosmed", form.querySelector('[name="sosmed"]').value);
+  formData.append("web", form.querySelector('[name="web"]').value);
+
+  const fileInput = form.querySelector('[name="foto"]').files[0];
+  if (fileInput) formData.append("foto", fileInput);
+
+  try {
+    const response = await fetch(`${API_URL}/pengurus`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+      body: formData,
+    });
+
+    if (response.ok) {
+      showToast("Data pengurus berhasil disimpan");
+      e.target.reset();
+      fetchPengurus();
+    } else if (response.status === 403 || response.status === 401) {
+      showToast("Sesi berakhir", "error");
+      logout();
+    } else {
+      showToast("Gagal menyimpan pengurus", "error");
+    }
+  } catch (err) {
+    showToast("Kesalahan jaringan", "error");
+  }
+}
+
+async function deletePengurus(id) {
+  if (!confirm("Hapus pengurus ini?")) return;
+  try {
+    const response = await fetch(
+      `${API_URL}/pengurus/${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    );
+    if (response.ok) {
+      showToast("Pengurus berhasil dihapus");
+      fetchPengurus();
+    } else {
+      showToast("Gagal menghapus pengurus", "error");
+    }
+  } catch (err) {
+    showToast("Kesalahan jaringan", "error");
+  }
+}
+
+// ==========================
+// BERITA
+// ==========================
 async function addBerita(e) {
   e.preventDefault();
   const formData = new FormData();
@@ -62,43 +160,78 @@ async function addBerita(e) {
 
   const fileInput = document.querySelector("#addBeritaForm input[type='file']")
     .files[0];
-  if (fileInput) {
-    formData.append("gambar", fileInput);
-  }
+  if (fileInput) formData.append("gambar", fileInput);
 
   try {
     const response = await fetch(`${API_URL}/berita`, {
       method: "POST",
-      headers: {
-        // JANGAN set Content-Type di sini saat mengirim FormData
-        Authorization: `Bearer ${token}`,
-      },
+      headers: { Authorization: `Bearer ${token}` },
       body: formData,
     });
 
     if (response.ok) {
       showToast("Berita berhasil diupload");
-      e.target.reset(); // Sinyal socket akan memicu fetchBerita
+      e.target.reset();
     } else {
       if (response.status === 403 || response.status === 401) {
-        showToast("Sesi berakhir, silakan login kembali", "error");
+        showToast("Sesi berakhir", "error");
         logout();
         return;
       }
-      let errorMessage = "Server Error";
-      try {
-        const errorData = await response.json();
-        errorMessage = errorData.message || errorMessage;
-      } catch (e) {
-        errorMessage = await response.text();
-      }
-      showToast(`Gagal: ${errorMessage}`, "error");
+      showToast(`Gagal mengupload berita`, "error");
     }
   } catch (err) {
     showToast("Kesalahan jaringan saat upload", "error");
   }
 }
 
+async function fetchBerita(bidang = "") {
+  try {
+    const container = document.getElementById("beritaControlList");
+    const template = document.getElementById("tableRowTemplate");
+    if (!container) return;
+    container.innerHTML = '<tr><td colspan="3">Memuat...</td></tr>';
+
+    let url = `${API_URL}/berita?limit=50`;
+    if (bidang) url += `&bidang=${bidang}`;
+
+    const response = await fetch(url);
+    const result = await response.json();
+    const data = result.data || [];
+
+    container.innerHTML = "";
+    data.forEach((b) => {
+      const clone = template.content.cloneNode(true);
+      clone.querySelector(".col-nama").textContent = b.judul;
+      clone.querySelector(".col-info").textContent = b.bidang || "Umum";
+      const btn = clone.querySelector(".btn-delete");
+      btn.className = "btn btn-sm btn-danger btn-delete";
+      btn.onclick = () => deleteBerita(b.id);
+      container.appendChild(clone);
+    });
+    if (data.length === 0)
+      container.innerHTML =
+        '<tr><td colspan="3">Tidak ada berita ditemukan.</td></tr>';
+  } catch (err) {
+    console.error("Gagal fetch berita:", err);
+  }
+}
+
+async function deleteBerita(id) {
+  if (!confirm("Yakin ingin menghapus berita ini?")) return;
+  const response = await fetch(`${API_URL}/berita/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (response.ok) {
+    showToast("Berita berhasil dihapus");
+    fetchBerita();
+  } else showToast("Gagal menghapus berita", "error");
+}
+
+// ==========================
+// CAROUSEL
+// ==========================
 async function fetchCarouselControl() {
   const container = document.getElementById("carouselControlList");
   const template = document.getElementById("carouselItemTemplate");
@@ -107,14 +240,13 @@ async function fetchCarouselControl() {
     const response = await fetch(`${API_URL}/carousel`);
     const data = await response.json();
     const list = Array.isArray(data) ? data : data.data || [];
-
     container.innerHTML = "";
     if (list.length > 0) {
       list.forEach((item) => {
         const clone = template.content.cloneNode(true);
         clone.querySelector(".slide-title").textContent =
           item.judul || "Tanpa Judul";
-        const btn = clone.querySelector(".btn-delete-carousel"); // Calls the standalone function
+        const btn = clone.querySelector(".btn-delete-carousel");
         btn.onclick = () => deleteCarousel(item.id);
         container.appendChild(clone);
       });
@@ -155,91 +287,21 @@ async function addCarousel(e) {
   if (response.ok) {
     showToast("Slide carousel ditambahkan");
     e.target.reset();
-  } else if (response.status === 403 || response.status === 401) {
-    showToast("Sesi berakhir", "error");
-    logout();
   } else {
     showToast("Gagal menambah slide", "error");
   }
 }
 
-async function fetchBerita(bidang = "") {
-  try {
-    const container = document.getElementById("beritaControlList");
-    const template = document.getElementById("tableRowTemplate");
-    if (!container) return;
-
-    container.innerHTML = '<tr><td colspan="3">Memuat...</td></tr>';
-
-    let url = `${API_URL}/berita?limit=50`;
-    if (bidang) {
-      // Hanya tambahkan parameter bidang jika tidak kosong
-      url += `&bidang=${bidang}`;
-    }
-
-    const response = await fetch(url);
-    const result = await response.json();
-    const data = result.data || [];
-
-    container.innerHTML = "";
-    data.forEach((b) => {
-      // Pastikan data adalah array
-      const clone = template.content.cloneNode(true);
-      clone.querySelector(".col-nama").textContent = b.judul;
-      clone.querySelector(".col-info").textContent = b.bidang || "Umum";
-      const btn = clone.querySelector(".btn-delete");
-      btn.className = "btn btn-sm btn-danger btn-delete";
-      btn.onclick = () => deleteBerita(b.id);
-      container.appendChild(clone);
-    });
-    if (data.length === 0)
-      container.innerHTML =
-        '<tr><td colspan="3">Tidak ada berita ditemukan.</td></tr>';
-  } catch (err) {
-    console.error("Gagal fetch berita:", err);
-  }
-}
-
-// Listener untuk preview foto saat memilih file baru
-document.getElementById("p_foto")?.addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  const preview = document.getElementById("p_preview");
-  if (file && preview) {
-    preview.src = URL.createObjectURL(file); // Membuat URL sementara di memori browser
-    preview.style.display = "block";
-  }
-});
-
-// Simpan Pengurus
-// Di dalam window.onload saja agar aman
-
-// Fetch Berita with Filtering
-async function deleteBerita(id) {
-  if (!confirm("Yakin ingin menghapus berita ini?")) return;
-  const response = await fetch(`${API_URL}/berita/${encodeURIComponent(id)}`, {
-    method: "DELETE",
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (response.ok) {
-    showToast("Berita berhasil dihapus");
-    fetchBerita();
-  } else {
-    showToast("Gagal menghapus berita", "error");
-  }
-}
-
-// Fetch Pengaduan
+// ==========================
+// PENGADUAN
+// ==========================
 async function fetchPengaduan() {
   try {
     const response = await fetch(`${API_URL}/pengaduan`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     const result = await response.json();
-    const data = Array.isArray(result.data)
-      ? result.data
-      : Array.isArray(result)
-        ? result
-        : [];
+    const data = Array.isArray(result.data) ? result.data : [];
     const container = document.getElementById("pengaduanList");
     const template = document.getElementById("pengaduanTemplate");
 
@@ -253,12 +315,8 @@ async function fetchPengaduan() {
       clone.querySelector(".timestamp").textContent = new Date(
         ad.created_at,
       ).toLocaleString();
-
       const btnDelete = clone.querySelector(".btn-delete-pengaduan");
-      if (btnDelete) {
-        btnDelete.onclick = () => deletePengaduan(ad.id);
-      }
-
+      if (btnDelete) btnDelete.onclick = () => deletePengaduan(ad.id);
       container.appendChild(clone);
     });
   } catch (err) {
@@ -277,23 +335,15 @@ async function deletePengaduan(id) {
   );
   if (response.ok) {
     showToast("Pengaduan berhasil dihapus");
-    fetchPengaduan(); // Tambahkan refresh data
+    fetchPengaduan();
   } else {
     showToast("Gagal menghapus pengaduan", "error");
-    if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir, silakan login kembali", "error");
-      logout();
-    } else if (response.status === 404) {
-      showToast("Pengaduan tidak ditemukan", "error");
-    } else {
-      showToast(
-        `Gagal menghapus pengaduan: ${response.statusText || "Terjadi kesalahan"}`,
-        "error",
-      );
-    }
   }
 }
 
+// ==========================
+// DANA, BUKU, PROKER, EVENTS, STATS
+// ==========================
 async function fetchDana() {
   try {
     const response = await fetch(`${API_URL}/dana`);
@@ -331,57 +381,29 @@ async function addDana(e) {
   const fileInput = form.querySelector('[name="file"]').files[0];
   if (fileInput) formData.append("file", fileInput);
 
-  try {
-    const response = await fetch(`${API_URL}/dana`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    });
-    if (response.ok) {
-      showToast("Data Dana berhasil diupload");
-      e.target.reset();
-    } else if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir", "error");
-      logout();
-    } else {
-      showToast("Gagal upload Dana", "error");
-    }
-  } catch (err) {
-    showToast("Kesalahan jaringan", "error");
+  const response = await fetch(`${API_URL}/dana`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (response.ok) {
+    showToast("Dana diupload");
+    e.target.reset();
   }
 }
 
-// Delete Dana
 async function deleteDana(id) {
-  if (!confirm("Hapus data dana ini?")) return;
-  try {
-    const response = await fetch(`${API_URL}/dana/${encodeURIComponent(id)}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${token}` },
-    });
-    if (response.ok) {
-      showToast("Dana berhasil dihapus");
-      fetchDana(); // Tambahkan refresh data
-    } else if (response.status === 404) {
-      showToast("Data dana tidak ditemukan", "error");
-    } else if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir, silakan login kembali", "error");
-      logout();
-    } else {
-      let errorMessage = "Gagal menghapus dana";
-      try {
-        const errorData = await response.json();
-        errorMessage = errorData.message || errorMessage;
-      } catch (e) {
-        errorMessage = `Gagal menghapus dana: ${response.statusText}`;
-      }
-      showToast(errorMessage, "error");
-    }
-  } catch (err) {
-    console.error("Network error during delete:", err);
-    showToast("Kesalahan jaringan saat menghapus dana.", "error");
+  if (!confirm("Hapus dana?")) return;
+  const res = await fetch(`${API_URL}/dana/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.ok) {
+    showToast("Dihapus");
+    fetchDana();
   }
 }
+
 async function fetchBuku() {
   try {
     const response = await fetch(`${API_URL}/buku`);
@@ -394,24 +416,13 @@ async function fetchBuku() {
         const div = document.createElement("div");
         div.className =
           "d-flex justify-content-between align-items-center p-2 mb-1 border rounded bg-white text-dark";
-
         const info = document.createElement("span");
-        info.textContent = `${b.judul} (${b.penulis || "Tanpa Penulis"})`;
-
-        const actions = document.createElement("div");
-        actions.className = "d-flex gap-1";
-
-        if (b.file_path) {
-          actions.innerHTML += `<a href="http://localhost:3000${b.file_path}" target="_blank" class="btn btn-sm btn-info">Lihat</a>`;
-        }
-
+        info.textContent = `${b.judul} (${b.penulis})`;
         const btn = document.createElement("button");
         btn.className = "btn btn-sm btn-danger";
         btn.textContent = "Hapus";
         btn.onclick = () => deleteBuku(b.id);
-
-        actions.appendChild(btn);
-        div.append(info, actions);
+        div.append(info, btn);
         container.appendChild(div);
       });
     }
@@ -429,35 +440,26 @@ async function addBuku(e) {
   const fileInput = form.querySelector('[name="file"]').files[0];
   if (fileInput) formData.append("file", fileInput);
 
-  try {
-    const response = await fetch(`${API_URL}/buku`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    });
-    if (response.ok) {
-      showToast("Buku berhasil diupload");
-      e.target.reset();
-    } else if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir", "error");
-      logout();
-    } else {
-      showToast("Gagal upload Buku", "error");
-    }
-  } catch (err) {
-    showToast("Kesalahan jaringan", "error");
+  const res = await fetch(`${API_URL}/buku`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (res.ok) {
+    showToast("Buku diupload");
+    e.target.reset();
   }
 }
 async function deleteBuku(id) {
-  if (!confirm("Hapus buku ini?")) return;
-  const response = await fetch(`${API_URL}/buku/${encodeURIComponent(id)}`, {
+  if (!confirm("Hapus?")) return;
+  const res = await fetch(`${API_URL}/buku/${encodeURIComponent(id)}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (response.ok) {
-    showToast("Buku berhasil dihapus");
+  if (res.ok) {
+    showToast("Dihapus");
     fetchBuku();
-  } else showToast("Gagal menghapus buku", "error");
+  }
 }
 
 async function fetchProker() {
@@ -472,22 +474,17 @@ async function fetchProker() {
         const div = document.createElement("div");
         div.className =
           "d-flex justify-content-between align-items-center p-2 mb-1 border rounded bg-white text-dark";
-
         const info = document.createElement("span");
         info.textContent = `${p.nama_proker} [${p.departemen_id}]`;
-
         const btn = document.createElement("button");
         btn.className = "btn btn-sm btn-danger";
         btn.textContent = "Hapus";
         btn.onclick = () => deleteProker(p.id);
-
         div.append(info, btn);
         container.appendChild(div);
       });
     }
-  } catch (err) {
-    console.error("Gagal fetch proker:", err);
-  }
+  } catch (err) {}
 }
 
 async function addProker(e) {
@@ -506,23 +503,26 @@ async function addProker(e) {
   const fileInput = form.querySelector('[name="gambar"]').files[0];
   if (fileInput) formData.append("gambar", fileInput);
 
-  try {
-    const response = await fetch(`${API_URL}/proker`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    });
-    if (response.ok) {
-      showToast("Proker berhasil diupload");
-      e.target.reset();
-    } else if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir", "error");
-      logout();
-    } else {
-      showToast("Gagal upload Proker", "error");
-    }
-  } catch (err) {
-    showToast("Kesalahan jaringan", "error");
+  const res = await fetch(`${API_URL}/proker`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (res.ok) {
+    showToast("Proker diupload");
+    e.target.reset();
+  }
+}
+
+async function deleteProker(id) {
+  if (!confirm("Hapus?")) return;
+  const res = await fetch(`${API_URL}/proker/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.ok) {
+    showToast("Dihapus");
+    fetchProker();
   }
 }
 
@@ -546,9 +546,7 @@ async function fetchEvents() {
         deleteEvent(ev.id);
       container.appendChild(clone);
     });
-  } catch (err) {
-    console.error("Gagal fetch events:", err);
-  }
+  } catch (err) {}
 }
 
 async function addEvent(e) {
@@ -562,92 +560,28 @@ async function addEvent(e) {
   const fileInput = form.querySelector('[name="gambar"]').files[0];
   if (fileInput) formData.append("gambar", fileInput);
 
-  try {
-    const response = await fetch(`${API_URL}/events`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body: formData,
-    });
-    if (response.ok) {
-      showToast("Event berhasil ditambahkan");
-      e.target.reset();
-    } else {
-      showToast("Gagal menambah event", "error");
-    }
-  } catch (err) {
-    showToast("Kesalahan jaringan", "error");
+  const res = await fetch(`${API_URL}/events`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (res.ok) {
+    showToast("Event ditambahkan");
+    e.target.reset();
   }
 }
 
 async function deleteEvent(id) {
-  if (!confirm("Hapus event ini?")) return;
-  try {
-    const response = await fetch(
-      `${API_URL}/events/${encodeURIComponent(id)}`,
-      {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
-      },
-    );
-    if (response.ok) {
-      showToast("Event berhasil dihapus");
-      fetchEvents(); // Tambahkan refresh data
-    } else {
-      showToast("Gagal menghapus event", "error");
-    }
-  } catch (err) {
-    showToast("Kesalahan jaringan", "error");
+  if (!confirm("Hapus?")) return;
+  const res = await fetch(`${API_URL}/events/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (res.ok) {
+    showToast("Dihapus");
+    fetchEvents();
   }
 }
-
-async function deleteProker(id) {
-  if (!confirm("Hapus proker ini?")) return;
-  if (!token) {
-    showToast("Sesi admin habis, silakan login ulang", "error");
-    logout();
-    return;
-  }
-
-  try {
-    const response = await fetch(
-      `${API_URL}/proker/${encodeURIComponent(id)}`,
-      {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
-      },
-    );
-
-    if (response.ok) {
-      showToast("Proker berhasil dihapus");
-      fetchProker();
-      return;
-    }
-
-    if (response.status === 404) {
-      showToast("Proker tidak ditemukan", "error");
-      return;
-    }
-
-    if (response.status === 403 || response.status === 401) {
-      showToast("Sesi berakhir, silakan login kembali", "error");
-      logout();
-      return;
-    }
-
-    let errorMessage = "Gagal menghapus proker";
-    try {
-      const errorData = await response.json();
-      errorMessage = errorData.message || errorData.error || errorMessage;
-    } catch (e) {
-      errorMessage = `Gagal menghapus proker: ${response.statusText}`;
-    }
-    showToast(errorMessage, "error");
-  } catch (err) {
-    console.error("Network error during delete:", err);
-    showToast("Kesalahan jaringan saat menghapus proker.", "error");
-  }
-}
-// addPengaduan di admin.js dihapus karena form tidak ada di admin.html
 
 document
   .getElementById("updateGrowthForm")
@@ -657,8 +591,7 @@ document
       bulan: document.getElementById("g_bulan").value,
       jumlah: document.getElementById("g_jumlah").value,
     };
-
-    const response = await fetch(`${API_URL}/stats/growth`, {
+    const res = await fetch(`${API_URL}/stats/growth`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -666,19 +599,16 @@ document
       },
       body: JSON.stringify(payload),
     });
-
-    if (response.ok) {
+    if (res.ok) {
       showToast("Statistik diperbarui!");
       e.target.reset();
-    } else {
-      showToast("Gagal update statistik", "error");
     }
   });
 
-// Load data awal
+// Load Data Awal
 window.onload = async () => {
-  // Bind Form Handlers
-  // Dipindahkan ke atas agar tetap berjalan meskipun fetch data gagal
+  if (document.getElementById("addPengurusForm"))
+    document.getElementById("addPengurusForm").onsubmit = addPengurus;
   if (document.getElementById("addBeritaForm"))
     document.getElementById("addBeritaForm").onsubmit = addBerita;
   if (document.getElementById("addCarouselForm"))
@@ -692,17 +622,16 @@ window.onload = async () => {
   if (document.getElementById("addEventForm"))
     document.getElementById("addEventForm").onsubmit = addEvent;
 
-  // Jalankan fetch data secara terpisah agar tidak saling mengunci
+  fetchPengurus();
   fetchPengaduan();
   fetchBerita();
   fetchCarouselControl();
   fetchDana();
   fetchBuku();
   fetchProker();
-  fetchEvents(); // Fetch events on load
+  fetchEvents();
 };
 
-// Event listener untuk filter kategori
 document
   .getElementById("filterKategoriBerita")
   ?.addEventListener("change", (e) => {

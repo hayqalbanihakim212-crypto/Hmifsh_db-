@@ -241,6 +241,75 @@ app.delete("/api/pengaduan/:id", authenticateToken, async (req, res) => {
   }
 });
 
+// --- ENDPOINT PENGURUS ---
+app.get("/api/pengurus", async (req, res) => {
+  try {
+    const result = await pool.query(
+      "SELECT * FROM pengurus ORDER BY id_order ASC",
+    );
+    res.json({ data: result.rows });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+app.post(
+  "/api/pengurus",
+  authenticateToken,
+  upload.single("foto"),
+  async (req, res) => {
+    const { id, nama, sosmed, web, id_order, jabatan, bidang } = req.body;
+    const file_path = req.file ? `/uploads/${req.file.filename}` : null;
+
+    try {
+      let query;
+      let params;
+
+      if (file_path) {
+        query = `
+          INSERT INTO pengurus (id, nama, sosmed, web, id_order, jabatan, bidang, file_path) 
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+          ON CONFLICT (id) DO UPDATE SET 
+          nama=$2, sosmed=$3, web=$4, id_order=$5, jabatan=$6, bidang=$7, file_path=$8
+        `;
+        params = [id, nama, sosmed, web, id_order, jabatan, bidang, file_path];
+      } else {
+        query = `
+          INSERT INTO pengurus (id, nama, sosmed, web, id_order, jabatan, bidang) 
+          VALUES ($1, $2, $3, $4, $5, $6, $7)
+          ON CONFLICT (id) DO UPDATE SET 
+          nama=$2, sosmed=$3, web=$4, id_order=$5, jabatan=$6, bidang=$7
+        `;
+        params = [id, nama, sosmed, web, id_order, jabatan, bidang];
+      }
+
+      await pool.query(query, params);
+      io.emit("update_pengurus");
+      res.json({ success: true });
+    } catch (err) {
+      res.status(500).json({ success: false, message: err.message });
+    }
+  },
+);
+
+app.delete("/api/pengurus/:id", authenticateToken, async (req, res) => {
+  try {
+    const result = await pool.query("DELETE FROM pengurus WHERE id=$1", [
+      req.params.id,
+    ]);
+    if (result.rowCount > 0) {
+      io.emit("update_pengurus");
+      res.json({ success: true, message: "Pengurus dihapus" });
+    } else {
+      res
+        .status(404)
+        .json({ success: false, message: "Pengurus tidak ditemukan" });
+    }
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 // --- ENDPOINT DANA ---
 app.get("/api/dana", async (req, res) => {
   const page = parseInt(req.query.page) || 1;

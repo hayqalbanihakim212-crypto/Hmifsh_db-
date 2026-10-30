@@ -91,6 +91,57 @@
           </div>
         </template>
 
+        <!-- Section Manajemen Pengurus (BARU) -->
+        <div class="section">
+          <h2>Manajemen Pengurus</h2>
+          <form id="addPengurusForm">
+            <input
+              type="text"
+              name="id"
+              placeholder="ID Unik (cth: ketum, sekum, ak1)"
+              required
+            />
+            <input
+              type="text"
+              name="nama"
+              placeholder="Nama Lengkap"
+              required
+            />
+            <input
+              type="text"
+              name="jabatan"
+              placeholder="Jabatan (cth: Ketua Umum)"
+              required
+            />
+            <select name="bidang" required>
+              <option value="" disabled selected>Pilih Bidang</option>
+              <option value="PH">Pengurus Harian (PH)</option>
+              <option value="AK">Administrasi & Kesekretariatan</option>
+              <option value="KP">Keuangan & Perlengkapan</option>
+              <option value="PPPA">PPPA</option>
+              <option value="PTKP">PTKP</option>
+              <option value="KPP">Kewirausahaan</option>
+              <option value="PP">Pemberdayaan Perempuan</option>
+            </select>
+            <input
+              type="number"
+              name="id_order"
+              placeholder="Nomor Urut Prioritas (cth: 1)"
+              required
+            />
+            <input
+              type="text"
+              name="sosmed"
+              placeholder="Link Instagram / Medsos (Opsional)"
+            />
+            <input type="text" name="web" placeholder="Link Web (Opsional)" />
+            <p class="small text-white-50 mb-2">Upload Foto (Opsional):</p>
+            <input type="file" name="foto" accept="image/*" />
+            <button type="submit">Simpan Pengurus</button>
+          </form>
+          <div id="pengurusList" class="mt-3"></div>
+        </div>
+
         <!-- Section Manajemen Carousel -->
         <div class="section">
           <h2>Manajemen Carousel Utama</h2>
