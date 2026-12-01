@@ -261,40 +261,6 @@ Tolong isi username Instagram kawan-kawan yang bertujuan untuk mengisi data kepe
 
 _BIDANG PPPA_
 
-1. rei_harahap
-   (Kabid PPPA)
-2. fikdayatt\_
-   (Wasekum PPPA)
-3. rizkyanandamrp\_
-   (Departemen PPPA)
-4. azhar_sitorus26
-   (Departemen PPPA)
-
 _BIDANG PTKP_
 
-1. haddimunthe
-   (Kabid PTKP)
-2. ilhammaulanaa_12
-   (Wasekum PTKP)
-3. \_mhmmdagispjtt
-   (Departemen PTKP)
-4. xyapiann
-   (Departemen PTKP)
-5. zefanya_457
-   (Departemen PTKP)
-6. jmarikz_14
-   (Departemen PTKP)
-7. ziaul siahaan
-   (Departemen PTKP)
-
 _BIDANG KPP_
-
-1. ijalemmubin  
-   (Kabid KPP)
-2. diranggaaa\_
-   (Wasekum KPP)
-3. Wangga1205
-   (Departemen KPP)
-
-Lanjut kan
->>>>>>> e47c00f (penyempurnaan)

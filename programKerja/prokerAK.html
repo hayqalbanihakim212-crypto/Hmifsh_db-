@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../src/style.css" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
+    <link rel="stylesheet" href="../src/style.css" />
     <title>Administrasi & Kesekretariatan - HmiFsh Uinsu</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   </head>
-  <body class="indexak">
+  <body class="journey-page indexak">
     <nav class="navbar navbar-expand-lg navbar-dark navbar-hmi sticky-top">
       <div class="container">
         <img
@@ -25,7 +25,10 @@
           class="logo"
         />
         <a class="navbar-brand" href="../src/index.html"> HmiFsh Uinsu </a>
-        <div class="collapse navbar-collapse">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLinks" aria-controls="navbarLinks" aria-expanded="false" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarLinks">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a class="nav-link" href="../src/index.html">Home</a>
@@ -84,7 +87,7 @@
                 <div>
                   <h3 class="pengurus-name">Fitrah Ade Dikiansyah</h3>
                   <p class="pengurus-title">Sekretaris Umum</p>
-                  <a href="#" class="btn">Following</a>
+                  <a href="https://www.instagram.com/_fitrahade/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </div>
               </div>
             </div>
@@ -98,7 +101,7 @@
                 <div>
                   <h3 class="pengurus-name">Ajri Ajhad Ajijan S.Meliala</h3>
                   <p class="pengurus-title">Ketua Umum</p>
-                  <a href="#" class="btn">Following</a>
+                  <a href="https://www.instagram.com/azrisembiring_/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </div>
               </div>
             </div>
@@ -112,7 +115,7 @@
                 <div>
                   <h3 class="pengurus-name">Sahara Aulia Nasution</h3>
                   <p class="pengurus-title">Bendahara Umum</p>
-                  <a href="#" class="btn">Following</a>
+                  <a href="https://www.instagram.com/ssharaqnst/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </div>
               </div>
             </div>
@@ -127,7 +130,7 @@
                 />
                 <h3 class="pengurus-name">Ilham Maulana</h3>
                 <p class="pengurus-title">Wakil Sekretaris Umum</p>
-                <a href="#" class="btn">Following</a>
+                <a href="https://www.instagram.com/ilhammaulana_12/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
               </div>
             </div>
             <div class="namaPengurus">
@@ -139,7 +142,7 @@
                 />
                 <h3 class="pengurus-name">Taufik Hidayat Batubara</h3>
                 <p class="pengurus-title">Wakil Sekretaris Umum</p>
-                <a href="#" class="btn">Following</a>
+                <a href="https://www.instagram.com/fikdayatt/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
               </div>
             </div>
             <div class="namaPengurus">
@@ -163,7 +166,7 @@
                 />
                 <h3 class="pengurus-name">Amar Raya Dirangga</h3>
                 <p class="pengurus-title">Wakil Sekretaris Umum</p>
-                <a href="#" class="btn">Following</a>
+                <a href="https://www.instagram.com/diranggaa/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
               </div>
             </div>
             <div class="namaPengurus">
@@ -225,6 +228,10 @@
           <article class="mt-4">
             <h4 class="title">Event Bidang</h4>
             <div class="row" id="eventContainer"></div>
+          </article>
+          <article class="mt-4">
+            <h4 class="title">Perpustakaan & Buku Panduan</h4>
+            <div class="row" id="bukuContainer"></div>
           </article>
         </main>
 
@@ -340,6 +347,18 @@
                 style="color: rgba(255, 255, 255, 0.9)"
               ></p>
               <p class="card-text"><small class="text-muted"></small></p>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <template id="bukuTemplate">
+        <div class="col-md-3 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title book-title"></h3>
+              <p class="card-text small text-muted mb-3 book-author"></p>
+              <a class="btn mt-auto book-link" href="" target="_blank" rel="noopener noreferrer">Unduh / Baca</a>
             </div>
           </div>
         </div>
