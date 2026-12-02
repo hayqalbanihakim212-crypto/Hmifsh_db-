@@ -330,7 +330,7 @@ const PERSONNEL_SOCIALS = Object.freeze({
   "fitrah ade dikiansyah": "https://www.instagram.com/_fitrahade/",
   "ajri ajhad ajijan s.meliala": "https://www.instagram.com/azrisembiring_/",
   "sahara aulia nasution": "https://www.instagram.com/ssharaqnst/",
-  "ilham maulana": "https://www.instagram.com/ilhammaulana_12/",
+  "ilham maulana": "https://www.instagram.com/ilhammaulanaa_12/",
   "taufik hidayat batubara": "https://www.instagram.com/fikdayatt/",
   "amar raya dirangga": "https://www.instagram.com/diranggaa/",
   "raihan fadilla harahap": "https://www.instagram.com/rei_harahap/",
