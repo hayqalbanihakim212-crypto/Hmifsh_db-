@@ -48,59 +48,113 @@ const FIELD_STORIES = {
 
 function enhancePublicNavbar() {
   const navbars = [...document.querySelectorAll(".navbar-hmi")];
-  if (!navbars.length) return;
+  const existingHeader = document.querySelector(".journey-header");
+  if (!navbars.length && !existingHeader) return;
 
   const isDepartmentPage = window.location.pathname.includes("/programKerja/");
   const homeUrl = isDepartmentPage ? "../src/index.html" : "index.html";
   const pageUrl = (page) => isDepartmentPage ? `../src/${page}` : page;
-  const header = document.createElement("header");
+  const header = existingHeader || document.createElement("header");
   header.className = "journey-header";
 
-  const brand = document.createElement("a");
-  brand.className = "journey-brand";
-  brand.href = `${homeUrl}#top`;
-  brand.setAttribute("aria-label", "Beranda HMI FSH UINSU");
-  const logo = document.createElement("img");
-  logo.src = "../strukturan.png/HMIKOHATIlogo.png";
-  logo.alt = "";
-  const brandText = document.createElement("span");
-  brandText.innerHTML = "HMI FSH <b>UINSU</b>";
-  brand.append(logo, brandText);
+  let brand = header.querySelector(".journey-brand");
+  if (!brand) {
+    brand = document.createElement("a");
+    brand.className = "journey-brand";
+    brand.href = `${homeUrl}#top`;
+    brand.setAttribute("aria-label", "Beranda HMI FSH UINSU");
+    const logo = document.createElement("img");
+    logo.src = "../strukturan.png/HMIKOHATIlogo.png";
+    logo.alt = "";
+    const brandText = document.createElement("span");
+    brandText.innerHTML = "HMI FSH <b>UINSU</b>";
+    brand.append(logo, brandText);
+  }
 
-  const toggle = document.createElement("button");
-  toggle.className = "site-nav-toggle";
-  toggle.id = "siteNavToggle";
-  toggle.type = "button";
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.setAttribute("aria-controls", "siteMenu");
-  toggle.setAttribute("aria-label", "Buka menu utama");
-  toggle.innerHTML = '<span class="home-menu-label">Home</span><span class="home-menu-mark" aria-hidden="true">+</span>';
+  let toggle = header.querySelector(".site-nav-toggle");
+  if (!toggle) {
+    toggle = document.createElement("button");
+    toggle.className = "site-nav-toggle";
+    toggle.id = "siteNavToggle";
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "siteMenu");
+    toggle.setAttribute("aria-label", "Buka menu utama");
+    toggle.innerHTML = '<span class="home-menu-mark" aria-hidden="true"></span>';
+  }
 
-  const menu = document.createElement("nav");
+  const menu = header.querySelector(".site-menu") || document.createElement("nav");
   menu.className = "site-menu";
   menu.id = "siteMenu";
   menu.setAttribute("aria-label", "Navigasi utama");
-  const menuItems = [
-    ["Home", `${homeUrl}#top`],
-    ["About", pageUrl("about.html")],
-    ["Contact", pageUrl("contact.html")],
-    ["Help", pageUrl("help.html")],
-    ["Bidang", `${homeUrl}#chapter-ak`],
-    ["Perpustakaan", `${homeUrl}#perpustakaan`],
-    ["Berita", `${homeUrl}#berita`],
-    ["Program kerja", `${homeUrl}#proker`],
-    ["Event", `${homeUrl}#events`],
+  menu.replaceChildren();
+  const menuGroups = [
+    {
+      title: "Komisariat",
+      links: [
+        ["Beranda", `${homeUrl}#top`],
+        ["Profil", pageUrl("profile.html")],
+        ["Sejarah", pageUrl("history.html")],
+        ["Struktur pengurus", pageUrl("structure.html")],
+        ["Daftar Ketua Umum", pageUrl("structure.html#ketua-umum")],
+        ["MPK PB HMI", pageUrl("mpk.html")],
+      ],
+    },
+    {
+      title: "Bidang",
+      links: [
+        ["Administrasi & Kesekretariatan", `${homeUrl}#chapter-ak`],
+        ["Keuangan & Perlengkapan", `${homeUrl}#chapter-kp`],
+        ["Penelitian & Pembinaan Anggota", `${homeUrl}#chapter-pppa`],
+        ["Perguruan Tinggi, Kemahasiswaan & Pemuda", `${homeUrl}#chapter-ptkp`],
+        ["Kewirausahaan & Pengembangan Profesi", `${homeUrl}#chapter-kpp`],
+        ["Pemberdayaan Perempuan", `${homeUrl}#chapter-pp`],
+      ],
+    },
+    {
+      title: "Informasi & layanan",
+      links: [
+        ["Berita", `${homeUrl}#berita`],
+        ["Kegiatan", `${homeUrl}#events`],
+        ["Program kerja", `${homeUrl}#proker`],
+        ["Perpustakaan", `${homeUrl}#perpustakaan`],
+        ["Pusat pengaduan", pageUrl("help.html")],
+        ["Kontak", pageUrl("contact.html")],
+      ],
+    },
   ];
 
-  menuItems.forEach(([label, href]) => {
-    const link = document.createElement("a");
-    link.href = href;
-    link.textContent = label;
-    menu.append(link);
+  const menuInner = document.createElement("div");
+  menuInner.className = "site-menu-inner";
+  const menuIntro = document.createElement("div");
+  menuIntro.className = "site-menu-intro";
+  menuIntro.innerHTML = '<p class="site-menu-kicker">Navigasi utama</p><h2>Jelajahi<br>HMI FSH.</h2><p>Kenali komisariat, bidang, program, dan ruang untuk ikut bergerak bersama.</p><span class="site-menu-edition">UINSU · MEDAN</span>';
+  const menuGroupContainer = document.createElement("div");
+  menuGroupContainer.className = "site-menu-groups";
+
+  menuGroups.forEach(({ title, links }, groupIndex) => {
+    const group = document.createElement("section");
+    const heading = document.createElement("h3");
+    const headingId = `siteMenuGroup${groupIndex + 1}`;
+    group.className = "site-menu-group";
+    group.setAttribute("aria-labelledby", headingId);
+    heading.id = headingId;
+    heading.textContent = title;
+    group.append(heading);
+    links.forEach(([label, href]) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.textContent = label;
+      group.append(link);
+    });
+    menuGroupContainer.append(group);
   });
 
+  menuInner.append(menuIntro, menuGroupContainer);
+  menu.append(menuInner);
+
   header.append(brand, toggle, menu);
-  navbars[0].replaceWith(header);
+  if (navbars.length) navbars[0].replaceWith(header);
   navbars.slice(1).forEach((navbar) => navbar.remove());
   document.querySelectorAll(".navbar-toggler, .navbar-collapse, #navbarLinks").forEach((orphan) => orphan.remove());
 }
@@ -156,6 +210,12 @@ function initJourneyExperience() {
 
   if (reducedMotion.matches) document.documentElement.classList.add("reduced-motion");
 
+  const updateHeaderState = () => {
+    document.querySelector(".journey-header")?.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  window.addEventListener("scroll", updateHeaderState, { passive: true });
+  updateHeaderState();
+
   siteNavToggle?.addEventListener("click", () => {
     const isExpanded = siteNavToggle.getAttribute("aria-expanded") === "true";
     siteNavToggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -184,8 +244,21 @@ function initJourneyExperience() {
     if (event.key === "Escape" && siteMenu?.classList.contains("is-open")) {
       siteMenu.classList.remove("is-open");
       siteNavToggle?.setAttribute("aria-expanded", "false");
+      siteNavToggle?.setAttribute("aria-label", "Buka menu utama");
       siteNavToggle?.focus();
     }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (
+      !(event.target instanceof Node) ||
+      siteMenu?.contains(event.target) ||
+      siteNavToggle?.contains(event.target)
+    ) return;
+
+    siteMenu?.classList.remove("is-open");
+    siteNavToggle?.setAttribute("aria-expanded", "false");
+    siteNavToggle?.setAttribute("aria-label", "Buka menu utama");
   });
 
   if (!document.body.classList.contains("journey-page")) return;

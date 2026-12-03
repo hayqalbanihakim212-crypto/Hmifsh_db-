@@ -9,7 +9,7 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="style.css?v=journey-20261201" />
+    <link rel="stylesheet" href="style.css?v=pbhmi-20261203-7" />
     <title>HMI Komisariat FSH UINSU</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
@@ -25,35 +25,63 @@
         <span>HMI FSH <b>UINSU</b></span>
       </a>
       <button class="site-nav-toggle" id="siteNavToggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Buka menu utama">
-        <span class="home-menu-label">Home</span><span class="home-menu-mark" aria-hidden="true">+</span>
+        <span class="home-menu-mark" aria-hidden="true"></span>
       </button>
       <nav class="site-menu" id="siteMenu" aria-label="Navigasi utama">
-        <a href="#top">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="help.html">Help</a>
-        <a href="#chapter-ak">Bidang</a>
-        <a href="#perpustakaan">Perpustakaan</a>
-        <a href="#berita">Berita</a>
-        <a href="#proker">Program kerja</a>
-        <a href="#events">Event</a>
+        <div class="site-menu-inner">
+          <div class="site-menu-intro">
+            <p class="site-menu-kicker">Navigasi utama</p>
+            <h2>Jelajahi<br />HMI FSH.</h2>
+            <p>Kenali komisariat, bidang, program, dan ruang untuk ikut bergerak bersama.</p>
+            <span class="site-menu-edition">UINSU · MEDAN</span>
+          </div>
+          <div class="site-menu-groups">
+            <section class="site-menu-group" aria-labelledby="menuProfil">
+              <h3 id="menuProfil">Komisariat</h3>
+              <a href="#top">Beranda <span>01</span></a>
+              <a href="profile.html">Profil <span>02</span></a>
+              <a href="history.html">Sejarah <span>03</span></a>
+              <a href="structure.html">Struktur pengurus <span>04</span></a>
+              <a href="structure.html#ketua-umum">Daftar Ketua Umum <span>05</span></a>
+              <a href="mpk.html">MPK PB HMI <span>06</span></a>
+            </section>
+            <section class="site-menu-group" aria-labelledby="menuBidang">
+              <h3 id="menuBidang">Bidang</h3>
+              <a href="#chapter-ak">Administrasi &amp; Kesekretariatan <span>01</span></a>
+              <a href="#chapter-kp">Keuangan &amp; Perlengkapan <span>02</span></a>
+              <a href="#chapter-pppa">Penelitian &amp; Pembinaan Anggota <span>03</span></a>
+              <a href="#chapter-ptkp">Perguruan Tinggi, Kemahasiswaan &amp; Pemuda <span>04</span></a>
+              <a href="#chapter-kpp">Kewirausahaan &amp; Pengembangan Profesi <span>05</span></a>
+              <a href="#chapter-pp">Pemberdayaan Perempuan <span>06</span></a>
+            </section>
+            <section class="site-menu-group" aria-labelledby="menuInformasi">
+              <h3 id="menuInformasi">Informasi &amp; layanan</h3>
+              <a href="#berita">Berita <span>01</span></a>
+              <a href="#events">Kegiatan <span>02</span></a>
+              <a href="#proker">Program kerja <span>03</span></a>
+              <a href="#perpustakaan">Perpustakaan <span>04</span></a>
+              <a href="help.html">Pusat pengaduan <span>05</span></a>
+              <a href="contact.html">Kontak <span>06</span></a>
+            </section>
+          </div>
+        </div>
       </nav>
     </header>
 
     <main id="top">
       <section class="journey-opening" id="opening" aria-labelledby="openingTitle">
         <div class="opening-copy">
-          <p class="eyebrow"><span></span> Komisariat Fakultas Syari'ah dan Hukum</p>
-          <h1 id="openingTitle">Satu arah.<br /><em>Enam gerak.</em></h1>
-          <p class="opening-description">Perjalanan kader yang tumbuh lewat ilmu, pengabdian, dan kerja bersama. Kenali bidang-bidang yang menghidupkan HMI FSH UINSU.</p>
-          <a class="start-link" href="#chapter-ak">Mulai perjalanan <span aria-hidden="true">↓</span></a>
+          <p class="eyebrow"><span></span> Website resmi · Komisariat FSH UINSU</p>
+          <h1 id="openingTitle">HMI Komisariat<br /><em>Fakultas Syari'ah</em><br />dan Hukum</h1>
+          <p class="opening-description">Wadah kaderisasi mahasiswa untuk bertumbuh dalam keislaman, keilmuan, dan pengabdian. Kenali keluarga besar HMI Fakultas Syari'ah dan Hukum UINSU.</p>
+          <a class="start-link" href="#chapter-ak">Kenali bidang kami <span aria-hidden="true">↗</span></a>
           <p class="opening-note">Agent of Change · Periode 2026-2028</p>
         </div>
         <figure class="opening-art">
           <div class="art-frame">
-            <span class="frame-index">MEDAN · SUMATERA UTARA</span>
-            <img class="opening-logo" src="../strukturan.png/HMIKOHATIlogo.png" alt="Lambang HMI dan KOHATI" />
-            <figcaption>Belajar bersama, bergerak bersama.</figcaption>
+            <span class="frame-index">KOMISARIAT FSH · UINSU</span>
+            <img class="opening-logo" src="../strukturan.png/HMIKOHATIlogo.png" alt="Logo HMI dan KOHATI" />
+            <figcaption>Kaderisasi · Keilmuan · Pengabdian</figcaption>
           </div>
         </figure>
       </section>

@@ -24,12 +24,27 @@
 
 | Halaman | Link |
 |---------|------|
-| 🏠 Beranda | [index.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/index.html) |
-| 📖 Tentang Kami | [about.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/about.html) |
+| 🏠 Beranda | [index.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/) |
+| 📖 Profil Komisariat | [profile.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/profile.html) |
+| 🕰️ Sejarah | [history.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/history.html) |
+| 👥 Struktur Pengurus | [structure.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/structure.html) |
+| 🏛️ MPK PB HMI | [mpk.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/mpk.html) |
 | 📋 Pusat Bantuan | [help.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/help.html) |
 | 📞 Kontak | [contact.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/src/contact.html) |
 | 🔐 Login Admin | [login.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/adminDasboard/login.html) |
 | ⚙️ Dashboard Admin | [admin.html](https://hayqalbanihakim212-crypto.github.io/Hmifsh_db-/adminDasboard/admin.html) |
+
+---
+
+## 🗂️ Struktur Halaman
+
+- `index.html` di root adalah pintu masuk situs dan meneruskan ke `src/index.html`.
+- `src/` berisi beranda, profil, sejarah, struktur pengurus, MPK PB HMI, kontak, bantuan, stylesheet, dan JavaScript publik.
+- `programKerja/` berisi halaman tiap bidang.
+- `adminDasboard/` berisi login dan dashboard pengelola.
+- `strukturan.png/` menyimpan logo dan foto organisasi yang dipakai halaman.
+
+Gunakan tautan relatif antarfolder agar halaman tetap dapat dibuka di server lokal maupun GitHub Pages.
 
 ---
 
