@@ -4,9 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login Admin HMIF</title>
-    <link rel="stylesheet" href="../src/style.css?v=pbhmi-20261203-7" />
+    <link rel="stylesheet" href="../src/style.css?v=page-loader-20261204" />
+    <script src="../src/page-loader.js?v=page-loader-20261204" defer></script>
   </head>
-  <body>
+  <body class="page-loading" aria-busy="true">
+    <div class="page-loader" role="status" aria-label="Memuat halaman">
+      <img src="../strukturan.png/HMIKOHATIlogo.png" alt="Logo HMI dan KOHATI" width="112" height="112" fetchpriority="high" />
+      <p>Memuat halaman</p>
+      <span class="page-loader-indicator" aria-hidden="true"></span>
+    </div>
     <div class="login-card">
       <h2>Login Admin HMIF</h2>
       <div style="text-align: center; margin-bottom: 15px">

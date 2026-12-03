@@ -9,14 +9,20 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="style.css?v=pbhmi-20261203-7" />
+    <link rel="stylesheet" href="style.css?v=page-loader-20261204" />
+    <script src="page-loader.js?v=page-loader-20261204" defer></script>
     <title>HMI Komisariat FSH UINSU</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   </head>
-  <body class="journey-page indexHome">
+  <body class="journey-page indexHome page-loading" aria-busy="true">
+    <div class="page-loader" role="status" aria-label="Memuat halaman">
+      <img src="../strukturan.png/HMIKOHATIlogo.png" alt="Logo HMI dan KOHATI" width="112" height="112" fetchpriority="high" />
+      <p>Memuat halaman</p>
+      <span class="page-loader-indicator" aria-hidden="true"></span>
+    </div>
     <div class="journey-progress" aria-hidden="true"><span id="progressBar"></span></div>
 
     <header class="journey-header">
@@ -43,16 +49,16 @@
               <a href="history.html">Sejarah <span>03</span></a>
               <a href="structure.html">Struktur pengurus <span>04</span></a>
               <a href="structure.html#ketua-umum">Daftar Ketua Umum <span>05</span></a>
-              <a href="mpk.html">MPK PB HMI <span>06</span></a>
+              <a href="mpk.html">MPK PK HMI FSH UINSU MEDAN <span>06</span></a>
             </section>
             <section class="site-menu-group" aria-labelledby="menuBidang">
               <h3 id="menuBidang">Bidang</h3>
-              <a href="#chapter-ak">Administrasi &amp; Kesekretariatan <span>01</span></a>
-              <a href="#chapter-kp">Keuangan &amp; Perlengkapan <span>02</span></a>
-              <a href="#chapter-pppa">Penelitian &amp; Pembinaan Anggota <span>03</span></a>
-              <a href="#chapter-ptkp">Perguruan Tinggi, Kemahasiswaan &amp; Pemuda <span>04</span></a>
-              <a href="#chapter-kpp">Kewirausahaan &amp; Pengembangan Profesi <span>05</span></a>
-              <a href="#chapter-pp">Pemberdayaan Perempuan <span>06</span></a>
+              <a href="#chapter-pppa">Penelitian &amp; Pembinaan Anggota <span>01</span></a>
+              <a href="#chapter-ptkp">Perguruan Tinggi, Kemahasiswaan &amp; Pemuda <span>02</span></a>
+              <a href="#chapter-kpp">Kewirausahaan &amp; Pengembangan Profesi <span>03</span></a>
+              <a href="#chapter-pp">Pemberdayaan Perempuan <span>04</span></a>
+              <a href="#chapter-ak">Administrasi &amp; Kesekretariatan <span>05</span></a>
+              <a href="#chapter-kp">Keuangan &amp; Perlengkapan <span>06</span></a>
             </section>
             <section class="site-menu-group" aria-labelledby="menuInformasi">
               <h3 id="menuInformasi">Informasi &amp; layanan</h3>
@@ -74,26 +80,18 @@
           <p class="eyebrow"><span></span> Website resmi · Komisariat FSH UINSU</p>
           <h1 id="openingTitle">HMI Komisariat<br /><em>Fakultas Syari'ah</em><br />dan Hukum</h1>
           <p class="opening-description">Wadah kaderisasi mahasiswa untuk bertumbuh dalam keislaman, keilmuan, dan pengabdian. Kenali keluarga besar HMI Fakultas Syari'ah dan Hukum UINSU.</p>
-          <a class="start-link" href="#chapter-ak">Kenali bidang kami <span aria-hidden="true">↗</span></a>
-          <p class="opening-note">Agent of Change · Periode 2026-2028</p>
+          <a class="start-link" href="#chapter-pppa">Kenali bidang kami <span aria-hidden="true">↗</span></a>
+          <p class="opening-note">Agent of Change · Periode 2025-2026</p>
         </div>
         <figure class="opening-art">
           <div class="art-frame">
             <span class="frame-index">KOMISARIAT FSH · UINSU</span>
-            <img class="opening-logo" src="../strukturan.png/HMIKOHATIlogo.png" alt="Logo HMI dan KOHATI" />
+            <img class="opening-background" src="../strukturan.png/Background.jpeg" alt="Foto bersama keluarga besar HMI FSH UINSU" />
             <figcaption>Kaderisasi · Keilmuan · Pengabdian</figcaption>
           </div>
         </figure>
       </section>
 
-      <section class="story-chapter chapter-green" id="chapter-ak" data-chapter="ak" aria-labelledby="title-ak">
-        <div class="chapter-copy"><p class="chapter-kicker">Menjaga irama organisasi</p><h2 id="title-ak">Administrasi &amp;<br />Kesekretariatan</h2><p>Di balik setiap gerak yang teratur, ada kerja yang tekun: merawat komunikasi, menyusun arsip, dan memastikan organisasi tetap berjalan.</p><a class="chapter-link" href="../programKerja/prokerAK.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
-        <figure class="chapter-art" data-scene="ak"><img src="../strukturan.png/bidangAK.png" alt="Kader Administrasi dan Kesekretariatan HMI FSH UINSU" data-parallax="0.055" /><figcaption>Administrasi &amp; Kesekretariatan</figcaption></figure>
-      </section>
-      <section class="story-chapter chapter-paper chapter-reverse" id="chapter-kp" data-chapter="kp" aria-labelledby="title-kp">
-        <div class="chapter-copy"><p class="chapter-kicker">Mengelola dengan amanah</p><h2 id="title-kp">Keuangan &amp;<br />Perlengkapan</h2><p>Menjaga sumber daya dengan tertib dan terbuka, agar setiap rencana memiliki bekal untuk tumbuh menjadi kerja nyata.</p><a class="chapter-link" href="../programKerja/prokerKP.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
-        <figure class="chapter-art" data-scene="kp"><img src="../strukturan.png/bidangKP.png" alt="Kader Keuangan dan Perlengkapan HMI FSH UINSU" data-parallax="0.055" /><figcaption>Keuangan &amp; Perlengkapan</figcaption></figure>
-      </section>
       <section class="story-chapter chapter-dark" id="chapter-pppa" data-chapter="pppa" aria-labelledby="title-pppa">
         <div class="chapter-copy"><p class="chapter-kicker">Membuka ruang pertumbuhan</p><h2 id="title-pppa">Penelitian &amp;<br />Pembinaan Anggota</h2><p>Mengolah rasa ingin tahu menjadi pengetahuan, lalu menemani kader bertumbuh lewat proses belajar yang berkelanjutan.</p><a class="chapter-link" href="../programKerja/prokerPPPA.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
         <figure class="chapter-art" data-scene="pppa"><img src="../strukturan.png/bidangPPA.png" alt="Kader Penelitian dan Pembinaan Anggota HMI FSH UINSU" data-parallax="0.055" /><figcaption>Penelitian &amp; Pembinaan Anggota</figcaption></figure>
@@ -109,6 +107,14 @@
       <section class="story-chapter chapter-paper chapter-reverse" id="chapter-pp" data-chapter="pp" aria-labelledby="title-pp">
         <div class="chapter-copy"><p class="chapter-kicker">Menguatkan sesama</p><h2 id="title-pp">Pemberdayaan<br />Perempuan</h2><p>Menciptakan ruang yang setara untuk saling menguatkan, menyuarakan pengalaman, dan mengembangkan potensi bersama.</p><a class="chapter-link" href="../programKerja/prokerPP.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
         <figure class="chapter-art" data-scene="pp"><img src="../strukturan.png/bidangPp.png" alt="Kader Pemberdayaan Perempuan HMI FSH UINSU" data-parallax="0.055" /><figcaption>Pemberdayaan Perempuan</figcaption></figure>
+      </section>
+      <section class="story-chapter chapter-green" id="chapter-ak" data-chapter="ak" aria-labelledby="title-ak">
+        <div class="chapter-copy"><p class="chapter-kicker">Menjaga irama organisasi</p><h2 id="title-ak">Administrasi &amp;<br />Kesekretariatan</h2><p>Di balik setiap gerak yang teratur, ada kerja yang tekun: merawat komunikasi, menyusun arsip, dan memastikan organisasi tetap berjalan.</p><a class="chapter-link" href="../programKerja/prokerAK.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
+        <figure class="chapter-art" data-scene="ak"><img src="../strukturan.png/bidangAK.png" alt="Kader Administrasi dan Kesekretariatan HMI FSH UINSU" data-parallax="0.055" /><figcaption>Administrasi &amp; Kesekretariatan</figcaption></figure>
+      </section>
+      <section class="story-chapter chapter-paper chapter-reverse" id="chapter-kp" data-chapter="kp" aria-labelledby="title-kp">
+        <div class="chapter-copy"><p class="chapter-kicker">Mengelola dengan amanah</p><h2 id="title-kp">Keuangan &amp;<br />Perlengkapan</h2><p>Menjaga sumber daya dengan tertib dan terbuka, agar setiap rencana memiliki bekal untuk tumbuh menjadi kerja nyata.</p><a class="chapter-link" href="../programKerja/prokerKP.html">Kenali bidang ini <span aria-hidden="true">↗</span></a></div>
+        <figure class="chapter-art" data-scene="kp"><img src="../strukturan.png/bidangKP.png" alt="Kader Keuangan dan Perlengkapan HMI FSH UINSU" data-parallax="0.055" /><figcaption>Keuangan &amp; Perlengkapan</figcaption></figure>
       </section>
 
       <section class="journey-extras" id="pengurus" aria-labelledby="pengurusTitle">

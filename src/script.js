@@ -97,18 +97,18 @@ function enhancePublicNavbar() {
         ["Sejarah", pageUrl("history.html")],
         ["Struktur pengurus", pageUrl("structure.html")],
         ["Daftar Ketua Umum", pageUrl("structure.html#ketua-umum")],
-        ["MPK PB HMI", pageUrl("mpk.html")],
+        ["MPK PK HMI FSH UINSU MEDAN", pageUrl("mpk.html")],
       ],
     },
     {
       title: "Bidang",
       links: [
-        ["Administrasi & Kesekretariatan", `${homeUrl}#chapter-ak`],
-        ["Keuangan & Perlengkapan", `${homeUrl}#chapter-kp`],
         ["Penelitian & Pembinaan Anggota", `${homeUrl}#chapter-pppa`],
         ["Perguruan Tinggi, Kemahasiswaan & Pemuda", `${homeUrl}#chapter-ptkp`],
         ["Kewirausahaan & Pengembangan Profesi", `${homeUrl}#chapter-kpp`],
         ["Pemberdayaan Perempuan", `${homeUrl}#chapter-pp`],
+        ["Administrasi & Kesekretariatan", `${homeUrl}#chapter-ak`],
+        ["Keuangan & Perlengkapan", `${homeUrl}#chapter-kp`],
       ],
     },
     {
@@ -401,7 +401,7 @@ function getSocialUrl(value) {
 
 const PERSONNEL_SOCIALS = Object.freeze({
   "fitrah ade dikiansyah": "https://www.instagram.com/_fitrahade/",
-  "ajri ajhad ajijan s.meliala": "https://www.instagram.com/azrisembiring_/",
+  "azri azhad azizan s. meliala": "https://www.instagram.com/azrisembiring_/",
   "sahara aulia nasution": "https://www.instagram.com/ssharaqnst/",
   "ilham maulana": "https://www.instagram.com/ilhammaulanaa_12/",
   "muhammad hayqal bani hakim tanjung": "https://www.instagram.com/qarlbanihakim?igsh=OG05bmEyczZ4ZHNi",

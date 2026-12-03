@@ -9,14 +9,20 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="../src/style.css?v=pbhmi-20261203-7" />
+    <link rel="stylesheet" href="../src/style.css?v=page-loader-20261204" />
+    <script src="../src/page-loader.js?v=page-loader-20261204" defer></script>
     <title>PTKP - HmiFsh Uinsu</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="http://localhost:3000/socket.io/socket.io.js"></script>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   </head>
-  <body class="journey-page indexpkp">
+  <body class="journey-page indexpkp page-loading" aria-busy="true">
+    <div class="page-loader" role="status" aria-label="Memuat halaman">
+      <img src="../strukturan.png/HMIKOHATIlogo.png" alt="Logo HMI dan KOHATI" width="112" height="112" fetchpriority="high" />
+      <p>Memuat halaman</p>
+      <span class="page-loader-indicator" aria-hidden="true"></span>
+    </div>
     <nav class="navbar navbar-expand-lg navbar-dark navbar-hmi sticky-top">
       <div class="container">
         <img
@@ -70,7 +76,7 @@
       </div>
       <div class="welcome-section mt-4">
         <h3>Bidang Perguruan Tinggi Kemahasiswaan & Pemuda HMI (Fsh Uinsu)</h3>
-        <p class="text-muted">Tahun 2026-2028</p>
+        <p class="text-muted">Tahun 2025-2026</p>
         <div class="umuman mt-4">
           <div class="d-flex flex-wrap justify-content-center gap-4 w-100">
             <div class="namaKeumuman">
@@ -95,7 +101,7 @@
                   alt="Foto"
                 />
                 <div>
-                  <h3 class="pengurus-name">Ajri Ajhad Ajijan S.Meliala</h3>
+                  <h3 class="pengurus-name">Azri Azhad Azizan S. Meliala</h3>
                   <p class="pengurus-title">Ketua Umum</p>
                   <a href="https://www.instagram.com/azrisembiring_/" class="btn" target="_blank" rel="noopener noreferrer">Instagram</a>
                 </div>
